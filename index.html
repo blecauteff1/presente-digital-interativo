@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff3f4">
+  <meta name="description" content="Um pedido de desculpas com carinho e um ursinho para alegrar o seu dia.">
+  <title>Um carinho pra você</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #593c4c;
+      --rose: #ee8299;
+      --pink: #f9dce3;
+      --green: #63b985;
+      --green-dark: #438d64;
+      --red: #ed7380;
+      --red-dark: #d65b69;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-width: 320px; min-height: 100%; margin: 0; }
+
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 30%, #fffdfc 0%, #fff4f3 44%, #f9dfe5 100%);
+      color: var(--ink);
+      font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .scene {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      overflow: hidden;
+      padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+      isolation: isolate;
+    }
+
+    .glow {
+      position: absolute;
+      z-index: -2;
+      width: min(94vw, 680px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgb(255 255 255 / 90%) 0%, rgb(255 239 242 / 70%) 48%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .heart-field { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .float-heart {
+      position: absolute;
+      left: var(--x);
+      bottom: -12vh;
+      color: var(--heart-color, #ee8299);
+      font-size: var(--size, 20px);
+      opacity: 0;
+      animation: drift-up var(--duration, 13s) linear var(--delay, 0s) infinite;
+      filter: drop-shadow(0 3px 7px rgb(205 111 135 / 14%));
+      will-change: transform, opacity;
+    }
+
+    @keyframes drift-up {
+      0% { transform: translate3d(0, 0, 0) rotate(-12deg) scale(.8); opacity: 0; }
+      12% { opacity: .48; }
+      55% { transform: translate3d(22px, -58vh, 0) rotate(13deg) scale(1); }
+      88% { opacity: .42; }
+      100% { transform: translate3d(-18px, -112vh, 0) rotate(-9deg) scale(.88); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 440px);
+      padding: clamp(24px, 6vw, 42px) 20px 30px;
+      border: 1px solid rgb(255 255 255 / 88%);
+      border-radius: 32px;
+      background: rgb(255 255 255 / 75%);
+      box-shadow: 0 24px 70px rgb(163 103 120 / 15%), inset 0 1px 0 rgb(255 255 255 / 90%);
+      text-align: center;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: card-in .85s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    @keyframes card-in {
+      from { transform: translateY(18px) scale(.97); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .bear-wrap {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      margin: 0 auto 15px;
+      animation: bear-bob 3.2s ease-in-out infinite;
+      transform-origin: 50% 85%;
+    }
+
+    .bear-wrap::after {
+      position: absolute;
+      z-index: -1;
+      right: 12px;
+      bottom: 3px;
+      left: 12px;
+      height: 17px;
+      border-radius: 50%;
+      background: rgb(172 114 130 / 13%);
+      content: "";
+      filter: blur(6px);
+    }
+
+    @keyframes bear-bob {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
+    }
+
+    .bear-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .message {
+      max-width: 340px;
+      margin: 0 auto 24px;
+      font-size: clamp(22px, 6vw, 29px);
+      font-weight: 750;
+      line-height: 1.28;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+
+    .choice-zone {
+      position: relative;
+      width: min(100%, 340px);
+      height: 138px;
+      margin: 0 auto;
+      touch-action: manipulation;
+    }
+
+    .choice {
+      position: absolute;
+      top: 4px;
+      width: min(116px, 36vw);
+      min-height: 52px;
+      padding: 13px 15px;
+      border: 0;
+      border-radius: 18px;
+      color: #fff;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .075em;
+      box-shadow: 0 8px 18px rgb(71 45 55 / 14%), inset 0 1px 0 rgb(255 255 255 / 30%);
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .choice:active { transform: translateY(2px) scale(.97); }
+    .choice:focus-visible { outline: 3px solid #744c61; outline-offset: 4px; }
+    .yes { left: calc(50% - 128px); background: var(--green); }
+    .yes:hover { background: var(--green-dark); box-shadow: 0 10px 22px rgb(67 141 100 / 24%); transform: translateY(-2px); }
+    .no { left: calc(50% + 12px); background: var(--red); }
+    .no:hover { background: var(--red-dark); }
+
+    .success-card { display: none; padding-top: clamp(30px, 7vw, 48px); padding-bottom: clamp(32px, 8vw, 54px); }
+    .success-card.is-visible { display: block; animation: card-in .72s cubic-bezier(.2,.8,.2,1) both; }
+    .success-card .bear-wrap { width: 202px; height: 202px; margin-bottom: 20px; animation-duration: 2.4s; }
+    .success-message {
+      margin: 0 auto;
+      color: #c74e6d;
+      font-size: clamp(25px, 7vw, 34px);
+      font-weight: 850;
+      line-height: 1.23;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+      text-shadow: 0 3px 18px rgb(238 130 153 / 14%);
+    }
+
+    .burst-heart {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: 43%;
+      color: #ed7892;
+      font-size: var(--burst-size, 27px);
+      pointer-events: none;
+      animation: burst 1.45s ease-out var(--burst-delay, 0s) both;
+      will-change: transform, opacity;
+    }
+
+    @keyframes burst {
+      0% { transform: translate(-50%, 0) scale(.25) rotate(0); opacity: 0; }
+      18% { opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(1.15) rotate(var(--turn)); opacity: 0; }
+    }
+
+    @media (max-width: 380px) {
+      .card { padding-right: 17px; padding-left: 17px; border-radius: 28px; }
+      .bear-wrap { width: 164px; height: 164px; margin-bottom: 12px; }
+      .message { margin-bottom: 21px; }
+      .choice-zone { height: 130px; }
+      .choice { min-height: 50px; }
+      .yes { left: calc(50% - 124px); }
+      .no { left: calc(50% + 8px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene" id="scene">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="heart-field" id="heartField" aria-hidden="true"></div>
+
+    <section class="card" id="startScreen" aria-labelledby="startMessage">
+      <div class="bear-wrap" aria-hidden="true">
+        <svg class="bear-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6a17f"/><stop offset="1" stop-color="#b87960"/></linearGradient>
+            <linearGradient id="muzzle" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fae4cd"/><stop offset="1" stop-color="#ebc5a5"/></linearGradient>
+            <linearGradient id="tummy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8e4cf"/><stop offset="1" stop-color="#efcfb2"/></linearGradient>
+          </defs>
+          <ellipse cx="110" cy="195" rx="77" ry="10" fill="#9a5e5b" opacity=".1"/>
+          <ellipse cx="67" cy="47" rx="29" ry="31" fill="#a96e5c"/>
+          <ellipse cx="67" cy="48" rx="17" ry="19" fill="#edb6aa"/>
+          <ellipse cx="153" cy="47" rx="29" ry="31" fill="#a96e5c"/>
+          <ellipse cx="153" cy="48" rx="17" ry="19" fill="#edb6aa"/>
+          <ellipse cx="110" cy="145" rx="62" ry="57" fill="url(#fur)"/>
+          <ellipse cx="59" cy="145" rx="25" ry="22" fill="#c68c70"/>
+          <ellipse cx="161" cy="145" rx="25" ry="22" fill="#c68c70"/>
+          <ellipse cx="76" cy="187" rx="31" ry="19" fill="#ba7d64"/>
+          <ellipse cx="144" cy="187" rx="31" ry="19" fill="#ba7d64"/>
+          <ellipse cx="110" cy="149" rx="38" ry="37" fill="url(#tummy)"/>
+          <path d="M110 139c-12-14-31 2 0 23 31-21 12-37 0-23Z" fill="#e97891"/>
+          <circle cx="110" cy="92" r="52" fill="url(#fur)"/>
+          <ellipse cx="91" cy="94" rx="4.2" ry="5" fill="#503c39"/>
+          <ellipse cx="129" cy="94" rx="4.2" ry="5" fill="#503c39"/>
+          <ellipse cx="110" cy="111" rx="22" ry="17" fill="url(#muzzle)"/>
+          <path d="M103 106c0-6 14-6 14 0 0 4-5 5-7 6-2-1-7-2-7-6Z" fill="#604746"/>
+          <path d="M110 112v5m0 0c-4 5-9 4-12 1m12-1c4 5 9 4 12 1" fill="none" stroke="#76514b" stroke-width="2.3" stroke-linecap="round"/>
+          <ellipse cx="76" cy="108" rx="8" ry="4.5" fill="#e99091" opacity=".57"/>
+          <ellipse cx="144" cy="108" rx="8" ry="4.5" fill="#e99091" opacity=".57"/>
+          <path d="M65 70c10-17 26-24 42-25" fill="none" stroke="#e9c3a4" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+          <path d="M74 160c3 7 9 12 15 14" fill="none" stroke="#fff4e8" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+      <p class="message" id="startMessage">me passei um pouquinho, desculpa eu😔</p>
+      <div class="choice-zone" id="choiceZone">
+        <button class="choice yes" id="yesButton" type="button">SIM</button>
+        <button class="choice no" id="noButton" type="button">NÃO</button>
+      </div>
+    </section>
+
+    <section class="card success-card" id="successScreen" aria-live="polite" aria-hidden="true">
+      <div class="bear-wrap" aria-hidden="true">
+        <svg class="bear-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fur2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6a17f"/><stop offset="1" stop-color="#b87960"/></linearGradient>
+            <linearGradient id="muzzle2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fae4cd"/><stop offset="1" stop-color="#ebc5a5"/></linearGradient>
+          </defs>
+          <ellipse cx="110" cy="196" rx="77" ry="10" fill="#9a5e5b" opacity=".1"/>
+          <ellipse cx="67" cy="47" rx="29" ry="31" fill="#a96e5c"/><ellipse cx="67" cy="48" rx="17" ry="19" fill="#edb6aa"/>
+          <ellipse cx="153" cy="47" rx="29" ry="31" fill="#a96e5c"/><ellipse cx="153" cy="48" rx="17" ry="19" fill="#edb6aa"/>
+          <ellipse cx="110" cy="145" rx="62" ry="57" fill="url(#fur2)"/>
+          <ellipse cx="58" cy="135" rx="25" ry="22" fill="#c68c70" transform="rotate(-20 58 135)"/><ellipse cx="162" cy="135" rx="25" ry="22" fill="#c68c70" transform="rotate(20 162 135)"/>
+          <ellipse cx="76" cy="187" rx="31" ry="19" fill="#ba7d64"/><ellipse cx="144" cy="187" rx="31" ry="19" fill="#ba7d64"/>
+          <ellipse cx="110" cy="149" rx="38" ry="37" fill="#f4dbc3"/>
+          <path d="M110 139c-12-14-31 2 0 23 31-21 12-37 0-23Z" fill="#e97891"/>
+          <circle cx="110" cy="92" r="52" fill="url(#fur2)"/>
+          <path d="M86 94c2-7 11-7 13 0m22 0c2-7 11-7 13 0" fill="none" stroke="#503c39" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="110" cy="111" rx="22" ry="17" fill="url(#muzzle2)"/>
+          <path d="M103 106c0-6 14-6 14 0 0 4-5 5-7 6-2-1-7-2-7-6Z" fill="#604746"/>
+          <path d="M110 112v5m0 0c-4 5-9 4-12 1m12-1c4 5 9 4 12 1" fill="none" stroke="#76514b" stroke-width="2.3" stroke-linecap="round"/>
+          <ellipse cx="76" cy="108" rx="8" ry="4.5" fill="#e99091" opacity=".57"/><ellipse cx="144" cy="108" rx="8" ry="4.5" fill="#e99091" opacity=".57"/>
+        </svg>
+      </div>
+      <p class="success-message">yuuuuup meu dia tava uma bosta agora to feliz ❤️</p>
+    </section>
+  </main>
+
+  <script>
+    const heartField = document.getElementById('heartField');
+    const scene = document.getElementById('scene');
+    const startScreen = document.getElementById('startScreen');
+    const successScreen = document.getElementById('successScreen');
+    const choiceZone = document.getElementById('choiceZone');
+    const noButton = document.getElementById('noButton');
+
+    const hearts = [
+      ['4%', '♡', '19px', '0s'], ['12%', '♥', '14px', '4s'], ['21%', '♡', '25px', '8s'],
+      ['31%', '♥', '13px', '2s'], ['42%', '♡', '17px', '7s'], ['53%', '♥', '22px', '5s'],
+      ['63%', '♡', '14px', '1s'], ['73%', '♥', '20px', '9s'], ['84%', '♡', '25px', '3s'],
+      ['94%', '♥', '15px', '6s'], ['8%', '♡', '23px', '10s'], ['89%', '♡', '18px', '11s']
+    ];
+
+    hearts.forEach(([x, symbol, size, delay], index) => {
+      const heart = document.createElement('span');
+      heart.className = 'float-heart';
+      heart.textContent = symbol;
+      heart.style.setProperty('--x', x);
+      heart.style.setProperty('--size', size);
+      heart.style.setProperty('--delay', delay);
+      heart.style.setProperty('--duration', `${12 + (index % 5) * 1.8}s`);
+      heart.style.setProperty('--heart-color', index % 3 === 0 ? '#e5a0ae' : '#ee8299');
+      heartField.appendChild(heart);
+    });
+
+    function moveNoButton() {
+      const zoneRect = choiceZone.getBoundingClientRect();
+      const yesRect = document.getElementById('yesButton').getBoundingClientRect();
+      const buttonWidth = noButton.offsetWidth;
+      const buttonHeight = noButton.offsetHeight;
+      const maxLeft = Math.max(0, zoneRect.width - buttonWidth);
+      const maxTop = Math.max(0, choiceZone.clientHeight - buttonHeight);
+      const yesLeft = yesRect.left - zoneRect.left;
+      const yesTop = yesRect.top - zoneRect.top;
+      let left = 0;
+      let top = 0;
+
+      for (let attempt = 0; attempt < 60; attempt += 1) {
+        left = Math.random() * maxLeft;
+        top = Math.random() * maxTop;
+        const overlapsYes = left < yesLeft + yesRect.width && left + buttonWidth > yesLeft &&
+          top < yesTop + yesRect.height && top + buttonHeight > yesTop;
+        if (!overlapsYes) break;
+      }
+
+      noButton.style.left = `${left}px`;
+      noButton.style.top = `${top}px`;
+    }
+
+    noButton.addEventListener('pointerenter', moveNoButton);
+    noButton.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      moveNoButton();
+    });
+    noButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      moveNoButton();
+    });
+
+    document.getElementById('yesButton').addEventListener('click', () => {
+      startScreen.hidden = true;
+      successScreen.setAttribute('aria-hidden', 'false');
+      successScreen.classList.add('is-visible');
+      celebrate();
+    });
+
+    function celebrate() {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+      const symbols = ['♥', '♡', '❤️'];
+      for (let index = 0; index < 22; index += 1) {
+        const heart = document.createElement('span');
+        heart.className = 'burst-heart';
+        heart.setAttribute('aria-hidden', 'true');
+        heart.textContent = symbols[index % symbols.length];
+        heart.style.setProperty('--dx', `${Math.round(Math.random() * 360 - 180)}px`);
+        heart.style.setProperty('--dy', `${Math.round(Math.random() * 440 - 220)}px`);
+        heart.style.setProperty('--turn', `${Math.round(Math.random() * 80 - 40)}deg`);
+        heart.style.setProperty('--burst-size', `${18 + Math.round(Math.random() * 21)}px`);
+        heart.style.setProperty('--burst-delay', `${Math.random() * .32}s`);
+        scene.appendChild(heart);
+        heart.addEventListener('animationend', () => heart.remove(), { once: true });
+      }
+    }
+  </script>
+</body>
+</html>
